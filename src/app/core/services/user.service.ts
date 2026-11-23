@@ -79,12 +79,11 @@ export class UserService {
   * Makes a POST request to the users endpoint with the
   * /activate?token={token} path to activate a user by their token.
   *
-  * @param token The token of the user to be activated.
-  * @param form The object containing the user's new password and confirm password.
+  * @param token The activation token from the email link (the whole request; no body).
   * @returns An observable of the server response.
   */
-  activate(token: string, form: any): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/activate?token=${token}`, form);
+  activate(token: string): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/activate`, null, { params: { token } });
   }
 
   // HttpParams is immutable — append() returns a NEW instance. The previous version discarded the results,
