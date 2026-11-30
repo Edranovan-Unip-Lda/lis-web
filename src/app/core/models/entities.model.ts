@@ -10,7 +10,6 @@ export interface User {
     email: string;
     password: string;
     role: Role;
-    jwtSession: string;
     // Opaque single-use token from /users/authenticate; required by the OTP validate/resend endpoints.
     loginToken: string;
     status: string;
